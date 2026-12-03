@@ -61,7 +61,7 @@ public abstract class Personaje {
         System.out.println(dano);
 
         if(dano > vidaMaxima){
-            this.vidaActual=VIDA_MINIMA;
+            this.vidaActual=0;
         } else {
             this.vidaActual-=dano;
         }
