@@ -32,9 +32,11 @@ public class Arquero extends Jugador {
 
     @Override
     public void atacar(Personaje personaje) {
+        System.out.println("entra");
         if (this.flechas < GASTO_FLECHAS){
             throw new IllegalCallerException("Se requieren de flechas para atacar, actualmente cuenta con " + this.flechas);
         }
+        System.out.println("efectua " + calcularAtaque());
         personaje.recibirDano(calcularAtaque());
         this.flechas-=GASTO_FLECHAS;
     }

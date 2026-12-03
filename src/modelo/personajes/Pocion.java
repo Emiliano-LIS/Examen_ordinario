@@ -9,6 +9,6 @@ public class Pocion extends Objeto {
 
     @Override
     public void usar(Jugador jugador){
-        jugador
+        // WIP
     }
 }

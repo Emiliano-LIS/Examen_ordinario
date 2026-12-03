@@ -18,6 +18,11 @@ public class Guerrero extends Jugador {
         this.fuerza = fuerza;
     }
 
+    @Override
+    public void atacar(Personaje personaje) {
+        System.out.println("calculo: " + calcularAtaque());
+        personaje.recibirDano(calcularAtaque());
+    }
 
     @Override
     public int calcularAtaque() {

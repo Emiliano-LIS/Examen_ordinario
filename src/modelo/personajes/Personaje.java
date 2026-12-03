@@ -58,6 +58,8 @@ public abstract class Personaje {
             throw new IllegalArgumentException("El daño tiene que ser mayor a " + DANO_MINIMO);
         }
 
+        System.out.println(dano);
+
         if(dano > vidaMaxima){
             this.vidaActual=VIDA_MINIMA;
         } else {

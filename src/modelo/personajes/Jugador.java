@@ -8,13 +8,6 @@ public abstract class Jugador extends Personaje {
         this.inventario = new Inventario(limite);
     }
 
-    @Override
-    public void atacar(Personaje personaje) {
-        if(calcularAtaque() > 0){
-            personaje.recibirDano(calcularAtaque());
-        }
-    }
-
     public abstract int calcularAtaque();
 
     public abstract void eliminarPersonaje();

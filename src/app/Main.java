@@ -1,11 +1,19 @@
 package app;
 
 import modelo.personajes.Arquero;
+import modelo.personajes.Guerrero;
 import modelo.personajes.Jugador;
 import modelo.personajes.Jugador.*;
 
 public class Main {
     public static void main(String[] args){
-        Jugador vergara = new Arquero("vergara", );
+        Arquero vergara = new Arquero("vergara", 100, 2, 2, 5, 10);
+        Guerrero yo = new Guerrero("juanito alvarez", 100, 5, 5, 10);
+
+        System.out.println(yo.getVidaActual());
+
+        vergara.atacar(yo);
+
+        System.out.println(yo.getVidaActual());
     }
 }
