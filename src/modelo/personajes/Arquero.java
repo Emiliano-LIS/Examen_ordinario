@@ -1,6 +1,6 @@
 package modelo.personajes;
 
-public class Arquero extends Jugador {
+public class Arquero extends Personaje {
     private int punteria;
     private int flechas;
 
@@ -8,6 +8,7 @@ public class Arquero extends Jugador {
     private static final int FLECHAS_POR_DEFECTO = 10;
     private static final int MINIMO_PUNTERIA = 1;
     private static final int GASTO_FLECHAS = 1;
+    private static final int DANO_SIN_FLECHAS = 0;
 
     public Arquero(String nombre, int vidaMaxima, int nivel, int limite, int punteria, int flechas){
         super(nombre, vidaMaxima, nivel, limite);
@@ -17,6 +18,10 @@ public class Arquero extends Jugador {
     }
 
     public void setPunteria(int punteria){
+        if(!estaVivo()){
+            throw new IllegalStateException(this.getNombre() + " está eliminado y no puede interactuar");
+        }
+
         if(punteria < MINIMO_PUNTERIA){
             throw new IllegalArgumentException("La punteria tiene que ser mayor a " + MINIMO_PUNTERIA);
         }
@@ -24,32 +29,58 @@ public class Arquero extends Jugador {
     }
 
     public void setFlechas(int flechas){
+        if(!estaVivo()){
+            throw new IllegalStateException(this.getNombre() + " está eliminado y no puede interactuar");
+        }
+
         if (flechas < MINIMO_FLECHAS){
             throw new IllegalArgumentException("Las flechas tienen que ser más que " + MINIMO_FLECHAS);
         }
         this.flechas = flechas;
     }
 
+
+
     @Override
-    public void atacar(Personaje personaje) {
-        System.out.println("entra");
-        if (this.flechas < GASTO_FLECHAS){
-            throw new IllegalCallerException("Se requieren de flechas para atacar, actualmente cuenta con " + this.flechas);
+    public int atacar(Combatiente combatiente) {
+        if(!estaVivo()){
+            throw new IllegalStateException(this.getNombre() + " está eliminado y no puede interactuar");
         }
-        System.out.println("efectua " + calcularAtaque());
-        personaje.recibirDano(calcularAtaque());
+
+        if (this.flechas < GASTO_FLECHAS){
+            combatiente.recibirDano(DANO_SIN_FLECHAS);
+            return DANO_SIN_FLECHAS;
+        }
+
+        int dano = calcularAtaque();
+        combatiente.recibirDano(dano);
         this.flechas-=GASTO_FLECHAS;
+        return dano;
+    }
+
+    @Override
+    public int atacar(Combatiente combatiente, int bonus) {
+        if(!estaVivo()){
+            throw new IllegalStateException(this.getNombre() + " está eliminado y no puede interactuar");
+        }
+
+        if (this.flechas < GASTO_FLECHAS){
+            combatiente.recibirDano(DANO_SIN_FLECHAS);
+            return DANO_SIN_FLECHAS;
+        }
+
+        int dano = calcularAtaque()+bonus;
+        combatiente.recibirDano(dano);
+        this.flechas-=GASTO_FLECHAS;
+        return dano;
     }
 
     @Override
     public int calcularAtaque() {
-        return punteria+nivel;
-    }
-
-    @Override
-    public void eliminarPersonaje() {
-        if(getVidaActual() == 0){
-            // WIP
+        if(getArmaEquipada()!=null) {
+            return punteria+nivel+(this.getArmaEquipada().getDanoBase());
+        } else {
+            return punteria+nivel;
         }
     }
 }

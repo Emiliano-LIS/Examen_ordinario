@@ -1,6 +1,6 @@
 package modelo.personajes;
 
-public class Enemigo extends Personaje {
+public abstract class Enemigo extends Combatiente {
     private int dano;
 
     private static final int DANO_MINIMO = 0;
@@ -17,19 +17,19 @@ public class Enemigo extends Personaje {
         this.dano = dano;
     }
 
+    public int getDano(){
+        return dano;
+    }
+
     @Override
-    public void atacar(Personaje personaje) {
-        personaje.recibirDano(calcularAtaque());
+    public int atacar(Combatiente combatiente) {
+        int dano = calcularAtaque();
+        combatiente.recibirDano(dano);
+        return dano;
     }
 
     @Override
     public int calcularAtaque() {
         return dano;
     }
-
-    @Override
-    public void eliminarPersonaje() {
-
-    }
-
 }

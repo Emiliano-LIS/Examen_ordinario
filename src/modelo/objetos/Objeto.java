@@ -1,4 +1,6 @@
-package modelo.personajes;
+package modelo.objetos;
+
+import modelo.personajes.Personaje;
 
 public abstract class Objeto {
     private int peso;
@@ -33,5 +35,5 @@ public abstract class Objeto {
         return this.nombre;
     }
 
-    public abstract void usar(Jugador jugador);
+    public abstract void usar(Personaje personaje);
 }

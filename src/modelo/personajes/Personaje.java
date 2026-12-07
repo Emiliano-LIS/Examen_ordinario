@@ -1,85 +1,78 @@
 package modelo.personajes;
 
-public abstract class Personaje {
-    private String nombre;
-    private int vidaActual;
-    private int vidaMaxima;
-    protected int nivel;
+import modelo.mundo.Equipo;
+import modelo.objetos.Arma;
+import modelo.objetos.Inventario;
+import modelo.objetos.Objeto;
 
-    protected static final int VIDA_MINIMA = 0;
-    protected static final int VIDA_POR_DEFECTO = 100;
-    protected static final int NIVEL_POR_DEFECTO = 1;
-    protected static final int NIVEL_MINIMO = 1;
-    protected static final int DANO_MINIMO = 0;
+import java.util.List;
 
-    public Personaje(String nombre){
-        this(nombre, VIDA_POR_DEFECTO, NIVEL_POR_DEFECTO);
-    }
-    public Personaje(String nombre, int vidaMaxima, int nivel){
-        setNombre(nombre);
-        setVidaMaxima(vidaMaxima);
-        setNivel(nivel);
-        setVidaActual(vidaMaxima);
+public abstract class Personaje extends Combatiente {
+    private Inventario inventario;
+    private Arma armaEquipada;
+    private Equipo equipo;
+
+    Personaje(String nombre, int vidaMaxima, int nivel, int limite){
+        super(nombre, vidaMaxima, nivel);
+        this.inventario = new Inventario(limite);
     }
 
-    public void setNombre(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException("El nombre no puede estar vacio o nulo");
+    public void setArmaEquipada(Arma arma){
+        if(arma == null){
+            throw new IllegalArgumentException("El arma no puede ser nula");
         }
-        this.nombre = nombre;
-    }
-
-    public void setNivel(int nivel) {
-        if(nivel < NIVEL_MINIMO){
-            throw new IllegalArgumentException("El nivel no puede ser inferior a " + NIVEL_MINIMO);
-        }
-    }
-
-    public void setVidaMaxima(int vidaMaxima){
-        if(vidaMaxima <= VIDA_MINIMA){
-            throw new IllegalArgumentException("La vida maxima tiene que ser mayor a " + VIDA_MINIMA);
+        if(inventario.estaObjeto(arma)){
+            this.armaEquipada = arma;
         } else {
-            this.vidaMaxima = vidaMaxima;
+            throw new IllegalArgumentException("El arma debe de estar en el inventario de " + this.getNombre());
         }
     }
 
-    public void setVidaActual(int vidaActual){
-        if(vidaActual < VIDA_MINIMA) {
-            throw new IllegalArgumentException("La vida actual no puede ser menor a " + VIDA_MINIMA);
-        } else if (vidaActual > vidaMaxima){
-            throw new IllegalArgumentException("La vida actual no puede ser mayor a la vida maxima");
-        } else {
-            this.vidaActual = vidaActual;
-        }
+    public void desequiparArma(){
+        if(this.armaEquipada==null) return;
+        this.armaEquipada=null;
     }
 
-    public void recibirDano(int dano){
-        if(dano < DANO_MINIMO){
-            throw new IllegalArgumentException("El daño tiene que ser mayor a " + DANO_MINIMO);
+    public void agregarInventario(Objeto objeto) {
+        if(objeto == null){
+            throw new IllegalArgumentException("El objeto no puede ser nulo");
         }
-
-        System.out.println(dano);
-
-        if(dano > vidaMaxima){
-            this.vidaActual=0;
-        } else {
-            this.vidaActual-=dano;
-        }
+        inventario.addObjeto(objeto);
     }
 
-    public int getVidaActual(){
-        return vidaActual;
-    }
-
-    public boolean estaVivo(){
-        if (vidaActual==VIDA_MINIMA){
-            return false;
-        } else {
-            return true;
+    public void quitarInventario(Objeto objeto) {
+        if(objeto == null){
+            throw new IllegalArgumentException("El objeto no puede ser nulo");
         }
+        if(objeto == armaEquipada) {
+            desequiparArma();
+        }
+        inventario.removeObjeto(objeto);
     }
 
-    public abstract void atacar(Personaje personaje);
+    public List<Objeto> soltarObjetos() {
+        List<Objeto> objetos = inventario.vaciar();
+        armaEquipada = null;
+        this.inventario = null;
+        return objetos;
+    }
+
+    public Arma getArmaEquipada() {
+        return armaEquipada;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
+
+    public void setEquipo(Equipo equipo) {
+        this.equipo = equipo;
+    }
+
+    public boolean tieneEquipo() {
+        return equipo != null;
+    }
+
+    public abstract int atacar(Combatiente combatiente, int bonus);
     public abstract int calcularAtaque();
-    public abstract void eliminarPersonaje();
 }
